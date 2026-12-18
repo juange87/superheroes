@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cronología del Cine de Superhéroes (1978–2026) · Árbol del Multiverso</title>
+  <meta name="description" content="Árbol cronológico interactivo de todas las películas clave de superhéroes desde Superman (1978) hasta Avengers: Doomsday (2026), con sagas conectadas y el MCU completo incluyendo sus series." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo cósmico estelar -->
+  <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+  <div class="cosmic-nebula" aria-hidden="true"></div>
+
+  <!-- Barra de progreso de scroll superior -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Hero inicial -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>1978 · SUPERMAN</span>
+        <span class="kicker-sep" aria-hidden="true">━━━━</span>
+        <span>2026 · AVENGERS: DOOMSDAY</span>
+      </div>
+      <h1 class="hero-title">
+        El Árbol del Cine de <span class="title-gradient">Superhéroes</span>
+      </h1>
+      <p class="hero-subtitle">
+        Desliza de más antiguas a más recientes. Cada saga brilla en su propia rama conectada —desde
+        <strong>Superman I–IV</strong>, <strong>Batman</strong>, <strong>X-Men</strong> y <strong>Spider-Man</strong>
+        hasta el <strong>MCU completo con sus series Disney+</strong> y sus convergencias multiversales.
+      </p>
+
+      <div class="hero-stats" id="hero-stats" aria-label="Estadísticas de la cronología">
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Títulos</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-sagas">0</span>
+          <span class="stat-label">Sagas conectadas</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-series">0</span>
+          <span class="stat-label">Series / Esp. MCU</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-value">48</span>
+          <span class="stat-label">Años de historia</span>
+        </div>
+      </div>
+
+      <div class="hero-hint">
+        <span>Pasa el ratón sobre una tarjeta para iluminar toda su saga · Haz clic para ver conexiones</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de controles fija -->
+  <nav class="hud-bar" aria-label="Filtros y controles de cronología">
+    <div class="hud-inner">
+      <div class="hud-filters" id="filter-pills" role="group" aria-label="Filtrar por franquicia"></div>
+
+      <div class="hud-tools">
+        <label class="toggle-pill" for="toggle-series">
+          <input type="checkbox" id="toggle-series" checked />
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>Series MCU</span>
+        </label>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Buscar peli, serie o héroe..."
+            aria-label="Buscar película, serie o héroe"
+            autocomplete="off"
+          />
+        </div>
+
+        <button type="button" id="toggle-stars" class="icon-btn" title="Pausar o reanudar fondo estelar">
+          Pausar fondo
+        </button>
+      </div>
+    </div>
+
+    <!-- Leyenda de sagas activas (clic para fijar resaltado) -->
+    <div class="saga-legend-wrap">
+      <div class="saga-legend" id="saga-legend" aria-label="Leyenda de sagas conectadas"></div>
+    </div>
+  </nav>
+
+  <!-- Indicador flotante de año actual + salto rápido por década -->
+  <aside class="year-rail" aria-label="Salto rápido por época">
+    <div class="current-year-badge" aria-live="polite">
+      <span class="cy-label">AÑO</span>
+      <span id="current-year-display" class="cy-value">1978</span>
+    </div>
+    <ul id="era-jumps" class="era-jumps"></ul>
+  </aside>
+
+  <!-- Contenedor principal del Árbol Cronológico -->
+  <main class="timeline-stage">
+    <!-- Nodo raíz superior (inspirado en el nodo origen del diagrama de árbol) -->
+    <div class="tree-root-node">
+      <div class="root-ring">
+        <span class="root-year">1978</span>
+        <span class="root-caption">ORIGEN</span>
+      </div>
+      <div class="root-stem" aria-hidden="true"></div>
+    </div>
+
+    <!-- Área del árbol con capa SVG de líneas conectadas + filas de tarjetas -->
+    <div id="timeline-canvas" class="timeline-canvas">
+      <svg id="tree-svg" class="tree-svg" aria-hidden="true">
+        <defs>
+          <filter id="neon-glow" x="-40%" y="-20%" width="180%" height="140%">
+            <feGaussianBlur stdDeviation="3.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="neon-glow-strong" x="-60%" y="-30%" width="220%" height="160%">
+            <feGaussianBlur stdDeviation="5.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <g id="svg-rails"></g>
+        <g id="svg-crossovers"></g>
+        <g id="svg-branches"></g>
+        <g id="svg-junctions"></g>
+      </svg>
+
+      <!-- Aquí se inyectan las filas cronológicas -->
+      <ol id="timeline-list" class="timeline-list"></ol>
+
+      <!-- Estado vacío si el filtro/búsqueda no tiene resultados -->
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No se encontraron títulos con ese filtro o búsqueda.</p>
+        <button type="button" id="reset-filters-btn" class="reset-btn">Mostrar toda la cronología</button>
+      </div>
+    </div>
+
+    <!-- Nodo final culminante -->
+    <div class="tree-finale-cap" id="tree-finale-cap">
+      <div class="finale-stem" aria-hidden="true"></div>
+      <div class="finale-orb">
+        <span class="finale-kicker">CONVERGENCIA MULTIVERSAL</span>
+        <span class="finale-title">AVENGERS: DOOMSDAY</span>
+        <span class="finale-date">18 DE DICIEMBRE DE 2026</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Árbol Cronológico del Cine de Superhéroes (1978–2026) · V1 interactiva lista para iterar.
+    </p>
+  </footer>
+
+  <!-- Modal nativo de detalle y navegación por conexiones -->
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="dialog-title">
+    <article class="dialog-card" id="dialog-card">
+      <button type="button" class="dialog-close" id="dialog-close" aria-label="Cerrar ficha">✕</button>
+      <div class="dialog-header">
+        <div class="dialog-emblem" id="dialog-emblem"></div>
+        <div class="dialog-head-text">
+          <div class="dialog-meta-row" id="dialog-meta-row"></div>
+          <h2 id="dialog-title" class="dialog-title"></h2>
+          <p id="dialog-tagline" class="dialog-tagline"></p>
+        </div>
+      </div>
+
+      <p id="dialog-synopsis" class="dialog-synopsis"></p>
+
+      <dl class="dialog-facts" id="dialog-facts"></dl>
+
+      <div class="dialog-connections" id="dialog-connections"></div>
+
+      <div class="dialog-actions">
+        <button type="button" id="dialog-pin-saga" class="dialog-action-btn primary">
+          Iluminar toda esta saga en el árbol
+        </button>
+      </div>
+    </article>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

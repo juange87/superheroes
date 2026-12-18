@@ -1,0 +1,1521 @@
+/* ==========================================================================
+   El Árbol del Cine de Superhéroes (1978–2026)
+   Diseño dark-cosmic con líneas de árbol vectoriales y tarjetas tipo cápsula
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg-void: #020306;
+  --bg-surface: #090c14;
+  --bg-card: #0b0f1a;
+  --bg-card-hover: #101627;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(148, 163, 184, 0.22);
+  --trunk-width: 190px;
+  --font-display: 'Orbitron', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== Fondo Cósmico Negro Espectacular ==================== */
+.starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.cosmic-nebula {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 42% at 50% 0%, rgba(56, 189, 248, 0.13), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 15% 40%, rgba(255, 42, 85, 0.08), transparent 68%),
+    radial-gradient(ellipse 55% 45% at 85% 65%, rgba(168, 85, 247, 0.09), transparent 68%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(16, 185, 129, 0.11), transparent 72%);
+}
+
+/* Barra superior de progreso de scroll */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 120;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #fbbf24, #ff2a55, #a855f7, #10b981);
+  box-shadow: 0 0 12px rgba(255, 42, 85, 0.75);
+  transition: width 80ms linear;
+}
+
+/* ==================== Hero Header ==================== */
+.hero {
+  position: relative;
+  padding: 3.75rem 1.5rem 2.25rem;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(9, 13, 24, 0.85);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #e0f2fe;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
+  margin-bottom: 1.25rem;
+}
+
+.kicker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+.kicker-sep {
+  color: rgba(148, 163, 184, 0.6);
+  letter-spacing: -0.1em;
+}
+
+.hero-title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.8vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.85);
+}
+
+.title-gradient {
+  background: linear-gradient(100deg, #38bdf8 0%, #fbbf24 38%, #ff2a55 72%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  margin: 0 auto 1.65rem;
+  max-width: 720px;
+  font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+  color: var(--text-secondary);
+}
+
+.hero-subtitle strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(12, 16, 28, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.hero-hint {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* ==================== Barra HUD Fija ==================== */
+.hud-bar {
+  position: sticky;
+  top: 3px;
+  z-index: 90;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(4, 6, 12, 0.86);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hud-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0.55rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.hud-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.filter-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 20, 34, 0.8);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.filter-pill:hover {
+  color: #ffffff;
+  border-color: var(--pill-color, #ffffff);
+  background: color-mix(in oklab, var(--pill-color, #ffffff) 14%, #0d1220);
+}
+
+.filter-pill.is-active {
+  color: #ffffff;
+  border-color: var(--pill-color, #ffffff);
+  background: color-mix(in oklab, var(--pill-color, #ffffff) 22%, #0b0f1b);
+  box-shadow: 0 0 16px color-mix(in oklab, var(--pill-color, #ffffff) 32%, transparent);
+}
+
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pill-color, #ffffff);
+  box-shadow: 0 0 8px var(--pill-color, #ffffff);
+}
+
+.hud-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 42, 85, 0.42);
+  background: rgba(255, 42, 85, 0.1);
+  color: #ffe4ea;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-pill input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.toggle-track {
+  position: relative;
+  width: 30px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.35);
+  transition: background-color 180ms ease;
+}
+
+.toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 180ms ease;
+}
+
+.toggle-pill input:checked + .toggle-track {
+  background: #ff2a55;
+  box-shadow: 0 0 10px rgba(255, 42, 85, 0.65);
+}
+
+.toggle-pill input:checked + .toggle-track::after {
+  transform: translateX(14px);
+}
+
+.toggle-pill input:focus-visible + .toggle-track {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.72rem;
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 215px;
+  padding: 0.42rem 0.8rem 0.42rem 2.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(10, 14, 24, 0.92);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  border-color: #38bdf8;
+}
+
+.icon-btn {
+  appearance: none;
+  padding: 0.4rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 20, 34, 0.85);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.icon-btn:hover {
+  color: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.icon-btn:focus-visible,
+.filter-pill:focus-visible,
+.legend-chip:focus-visible,
+.era-jump-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* Leyenda de sagas conectadas */
+.saga-legend-wrap {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(3, 5, 10, 0.7);
+}
+
+.saga-legend {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0.42rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.legend-chip {
+  appearance: none;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--saga-color) 42%, transparent);
+  background: color-mix(in oklab, var(--saga-color) 10%, #070a12);
+  color: #e2e8f0;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.legend-chip:hover,
+.legend-chip.is-pinned {
+  color: #ffffff;
+  border-color: var(--saga-color);
+  background: color-mix(in oklab, var(--saga-color) 26%, #070a12);
+  box-shadow: 0 0 14px color-mix(in oklab, var(--saga-color) 42%, transparent);
+}
+
+.legend-line {
+  width: 14px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--saga-color);
+  box-shadow: 0 0 6px var(--saga-color);
+}
+
+/* ==================== Salto rápido lateral por año ==================== */
+.year-rail {
+  position: fixed;
+  right: 1rem;
+  top: calc(50% + 60px);
+  transform: translateY(-50%);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(7, 10, 18, 0.86);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.year-rail.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.current-year-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.cy-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.cy-value {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+}
+
+.era-jumps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.era-jump-btn {
+  appearance: none;
+  width: 46px;
+  padding: 0.22rem 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.era-jump-btn:hover,
+.era-jump-btn.is-current {
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.22);
+}
+
+/* ==================== Escenario del Árbol Cronológico ==================== */
+.timeline-stage {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2.2rem 5.2rem 5rem 1.5rem;
+}
+
+/* Nodo Raíz Superior (1978 ORIGEN) */
+.tree-root-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: -2px;
+}
+
+.root-ring {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #0f1b2e, #050811 75%);
+  border: 2.5px solid #38bdf8;
+  box-shadow:
+    0 0 0 6px rgba(56, 189, 248, 0.1),
+    0 0 32px rgba(56, 189, 248, 0.55);
+}
+
+.root-year {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.root-caption {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #7dd3fc;
+}
+
+.root-stem {
+  width: 3px;
+  height: 44px;
+  background: linear-gradient(180deg, #38bdf8, rgba(56, 189, 248, 0.4));
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+}
+
+/* Canvas principal del árbol */
+.timeline-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+}
+
+/* Capa SVG con rieles de sagas, codos redondeados y puentes multiversales */
+.tree-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.svg-rail {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.88;
+  transition: opacity 220ms ease, stroke-width 220ms ease;
+}
+
+.svg-rail-glow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.24;
+  transition: opacity 220ms ease, stroke-width 220ms ease;
+}
+
+.svg-branch {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.92;
+  transition: opacity 220ms ease, stroke-width 220ms ease;
+}
+
+.svg-branch-glow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.24;
+  transition: opacity 220ms ease;
+}
+
+.svg-crossover {
+  fill: none;
+  stroke-dasharray: 7 7;
+  stroke-linecap: round;
+  opacity: 0.62;
+  transition: opacity 220ms ease, stroke-width 220ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .svg-crossover {
+    animation: multiverse-flow 26s linear infinite;
+  }
+
+  @keyframes multiverse-flow {
+    from { stroke-dashoffset: 280; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+.svg-junction {
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+/* Estados de resaltado por saga */
+.timeline-canvas.has-focus .svg-rail:not(.is-highlighted),
+.timeline-canvas.has-focus .svg-rail-glow:not(.is-highlighted),
+.timeline-canvas.has-focus .svg-branch:not(.is-highlighted),
+.timeline-canvas.has-focus .svg-branch-glow:not(.is-highlighted),
+.timeline-canvas.has-focus .svg-crossover:not(.is-highlighted),
+.timeline-canvas.has-focus .svg-junction:not(.is-highlighted) {
+  opacity: 0.08;
+}
+
+.timeline-canvas.has-focus .svg-rail.is-highlighted {
+  opacity: 1;
+  stroke-width: 4.4;
+}
+
+.timeline-canvas.has-focus .svg-rail-glow.is-highlighted {
+  opacity: 0.48;
+  stroke-width: 13;
+}
+
+.timeline-canvas.has-focus .svg-branch.is-highlighted {
+  opacity: 1;
+  stroke-width: 3.2;
+}
+
+.timeline-canvas.has-focus .svg-branch-glow.is-highlighted {
+  opacity: 0.46;
+  stroke-width: 10;
+}
+
+.timeline-canvas.has-focus .svg-crossover.is-highlighted {
+  opacity: 1;
+  stroke-width: 3.2;
+}
+
+/* Lista ordenada de nodos */
+.timeline-list {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
+}
+
+/* Separador de Hito / Era / Fase MCU */
+.milestone-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 1.4rem 0 0.4rem;
+  z-index: 3;
+  transition: opacity 220ms ease;
+}
+
+.timeline-canvas.has-focus .milestone-row:not(.is-highlighted) {
+  opacity: 0.14;
+}
+
+.timeline-canvas.has-focus .milestone-row.is-highlighted {
+  opacity: 1;
+}
+
+.milestone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(6, 9, 18, 0.96);
+  border: 1.5px solid color-mix(in oklab, var(--ms-color, #38bdf8) 70%, transparent);
+  box-shadow:
+    0 0 24px color-mix(in oklab, var(--ms-color, #38bdf8) 28%, transparent),
+    inset 0 0 12px color-mix(in oklab, var(--ms-color, #38bdf8) 12%, transparent);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.milestone-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ms-color, #38bdf8);
+  box-shadow: 0 0 10px var(--ms-color, #38bdf8);
+}
+
+/* ==================== Fila de Película / Serie ==================== */
+.tree-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--trunk-width) minmax(0, 1fr);
+  align-items: center;
+  min-height: 112px;
+  transition: opacity 220ms ease;
+}
+
+.timeline-canvas.has-focus .tree-row:not(.is-highlighted) {
+  opacity: 0.2;
+}
+
+.timeline-canvas.has-focus .tree-row.is-highlighted {
+  opacity: 1;
+}
+
+.slot-left {
+  grid-column: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 0.4rem;
+}
+
+.slot-center {
+  grid-column: 2;
+  position: relative;
+  height: 100%;
+  pointer-events: none;
+}
+
+.slot-right {
+  grid-column: 3;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-left: 0.4rem;
+}
+
+/* Contenedor de tarjeta + nodo satélite de icono (como en las imágenes de referencia) */
+.branch-unit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 470px;
+  width: 100%;
+}
+
+.tree-row.side-left .branch-unit {
+  justify-content: flex-end;
+  padding-right: 54px; /* espacio para el nodo satélite circular entre tronco y tarjeta */
+}
+
+.tree-row.side-right .branch-unit {
+  justify-content: flex-start;
+  padding-left: 54px;
+}
+
+/* Nodo Satélite Circular de Emblema (fiel a la 2ª imagen adjunta) */
+.emblem-node {
+  position: absolute;
+  top: -12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--saga) 22%, #0e1424), #05070e 75%);
+  border: 2px solid var(--saga);
+  color: var(--saga);
+  box-shadow:
+    0 0 0 4px rgba(2, 3, 6, 0.9),
+    0 0 18px color-mix(in oklab, var(--saga) 48%, transparent);
+  z-index: 4;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.emblem-node svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tree-row.side-left .emblem-node {
+  right: 4px;
+}
+
+.tree-row.side-right .emblem-node {
+  left: 4px;
+}
+
+.tree-row.is-series .emblem-node {
+  border-radius: 13px; /* Forma squircle para distinguir series MCU */
+}
+
+/* ==================== Tarjeta Cápsula Dividida (inspirada en las imágenes adjuntas) ==================== */
+.movie-card {
+  position: relative;
+  appearance: none;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  border-radius: 26px;
+  border: 2px solid var(--saga);
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--saga) 11%, var(--bg-card)) 0%,
+    rgba(7, 10, 19, 0.96) 55%,
+    rgba(5, 7, 14, 0.98) 100%
+  );
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.72),
+    0 0 22px color-mix(in oklab, var(--saga) 22%, transparent);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.movie-card:hover,
+.movie-card:focus-visible {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.85),
+    0 0 32px color-mix(in oklab, var(--saga) 48%, transparent);
+  outline: none;
+}
+
+.movie-card:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.movie-card:hover ~ .emblem-node,
+.movie-card:focus-visible ~ .emblem-node {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 4px rgba(2, 3, 6, 0.9),
+    0 0 26px color-mix(in oklab, var(--saga) 75%, transparent);
+}
+
+/* Tarjeta en lado izquierdo: el bloque del AÑO va a la derecha (pegado al tronco), igual que las imágenes 01, 03, 05, 07 */
+.tree-row.side-left .movie-card {
+  flex-direction: row-reverse;
+}
+
+/* Tarjeta en lado derecho: el bloque del AÑO va a la izquierda (pegado al tronco), igual que las imágenes 02, 04, 06, 08 */
+.tree-row.side-right .movie-card {
+  flex-direction: row;
+}
+
+/* Compartimento del Año (lado interior de la cápsula) */
+.card-year-box {
+  flex: 0 0 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.85rem 0.6rem;
+  background: color-mix(in oklab, var(--saga) 18%, #070b14);
+  position: relative;
+}
+
+.tree-row.side-right .card-year-box {
+  border-right: 2px solid color-mix(in oklab, var(--saga) 75%, transparent);
+}
+
+.tree-row.side-left .card-year-box {
+  border-left: 2px solid color-mix(in oklab, var(--saga) 75%, transparent);
+}
+
+.card-year {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 0 14px color-mix(in oklab, var(--saga) 65%, transparent);
+  line-height: 1;
+}
+
+.card-seq {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--saga) 80%, #ffffff);
+  opacity: 0.95;
+}
+
+/* Compartimento del Contenido (lado exterior de la cápsula) */
+.card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.82rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.tag-saga {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--saga) 72%, #ffffff);
+}
+
+.tag-saga-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--saga);
+}
+
+.tag-type {
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tag-type.type-series {
+  background: rgba(255, 42, 85, 0.22);
+  border: 1px solid rgba(255, 42, 85, 0.65);
+  color: #ffd1dc;
+}
+
+.tag-type.type-special {
+  background: rgba(168, 85, 247, 0.22);
+  border: 1px solid rgba(168, 85, 247, 0.65);
+  color: #e9d5ff;
+}
+
+.tag-type.type-phase {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e2e8f0;
+}
+
+.tag-type.type-crossover {
+  background: rgba(34, 211, 238, 0.18);
+  border: 1px solid rgba(34, 211, 238, 0.65);
+  color: #cffafe;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: #ffffff;
+}
+
+.card-tagline {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+.card-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.14rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.card-lead {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-conn-count {
+  flex: 0 0 auto;
+  color: color-mix(in oklab, var(--saga) 78%, #ffffff);
+  font-weight: 600;
+}
+
+/* Estilo especial para Series MCU (cápsula sutilmente más compacta y diferenciada) */
+.tree-row.is-series .movie-card {
+  border-style: dashed;
+  border-radius: 18px;
+}
+
+/* Estilo especial para Grandes Eventos (Avengers, Endgame, No Way Home, Logan, Doomsday) */
+.tree-row.is-highlight .movie-card {
+  border-width: 2.5px;
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.82),
+    0 0 34px color-mix(in oklab, var(--saga) 38%, transparent);
+}
+
+.tree-row.is-finale .movie-card {
+  border-color: #10b981;
+  --saga: #10b981;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(7, 12, 20, 0.96) 55%, rgba(255, 42, 85, 0.16));
+  box-shadow:
+    0 0 42px rgba(16, 185, 129, 0.45),
+    0 0 70px rgba(255, 42, 85, 0.22);
+}
+
+/* ==================== Animación de Aparición con Scroll (Modern Web Guidance) ==================== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-from-left {
+      from {
+        opacity: 0;
+        transform: translateX(34px) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes reveal-from-right {
+      from {
+        opacity: 0;
+        transform: translateX(-34px) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes reveal-milestone {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .tree-row.side-left .branch-unit {
+      animation: reveal-from-left auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+
+    .tree-row.side-right .branch-unit {
+      animation: reveal-from-right auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+
+    .milestone-row .milestone-pill {
+      animation: reveal-milestone auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+
+  /* Fallback controlado por IntersectionObserver si el navegador no soporta view() */
+  .js-reveal-fallback .tree-row.side-left .branch-unit {
+    opacity: 0;
+    transform: translateX(34px) scale(0.95);
+    transition: opacity 460ms ease, transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .js-reveal-fallback .tree-row.side-right .branch-unit {
+    opacity: 0;
+    transform: translateX(-34px) scale(0.95);
+    transition: opacity 460ms ease, transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .js-reveal-fallback .tree-row.is-visible .branch-unit {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* ==================== Remate Final Doomsday ==================== */
+.tree-finale-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -2px;
+}
+
+.finale-stem {
+  width: 4px;
+  height: 44px;
+  background: #10b981;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.8);
+}
+
+.finale-orb {
+  padding: 1.15rem 2.2rem;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.25), rgba(6, 10, 16, 0.96) 70%);
+  border: 2px solid #10b981;
+  box-shadow:
+    0 0 0 6px rgba(16, 185, 129, 0.1),
+    0 0 42px rgba(16, 185, 129, 0.45);
+}
+
+.finale-kicker {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #6ee7b7;
+}
+
+.finale-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+}
+
+.finale-date {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+/* Estado vacío */
+.empty-state {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  color: var(--text-secondary);
+}
+
+.reset-btn {
+  margin-top: 0.85rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1.25rem 3rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ==================== Modal Nativo <dialog> ==================== */
+.detail-dialog {
+  width: min(620px, calc(100vw - 2rem));
+  padding: 0;
+  border: none;
+  border-radius: 26px;
+  background: transparent;
+  color: var(--text-primary);
+  overflow: visible;
+}
+
+.detail-dialog::backdrop {
+  background: rgba(2, 3, 8, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.dialog-card {
+  position: relative;
+  padding: 1.65rem;
+  border-radius: 26px;
+  background: linear-gradient(160deg, color-mix(in oklab, var(--saga, #38bdf8) 14%, #0b101d), #060911 72%);
+  border: 2px solid var(--saga, #38bdf8);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.9),
+    0 0 42px color-mix(in oklab, var(--saga, #38bdf8) 36%, transparent);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 20, 34, 0.9);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.dialog-close:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-right: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.dialog-emblem {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--saga, #38bdf8);
+  background: color-mix(in oklab, var(--saga, #38bdf8) 18%, #070b14);
+  color: var(--saga, #38bdf8);
+  box-shadow: 0 0 22px color-mix(in oklab, var(--saga, #38bdf8) 45%, transparent);
+}
+
+.dialog-emblem svg {
+  width: 28px;
+  height: 28px;
+}
+
+.dialog-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.dialog-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.dialog-tagline {
+  margin: 0;
+  font-size: 0.92rem;
+  color: color-mix(in oklab, var(--saga, #38bdf8) 55%, #ffffff);
+  font-weight: 500;
+}
+
+.dialog-synopsis {
+  margin: 0 0 1.1rem;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
+}
+
+.dialog-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0 0 1.2rem;
+  padding: 0.85rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dialog-facts dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.dialog-facts dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dialog-connections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.conn-group-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+}
+
+.conn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.conn-jump-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--chip-color, #38bdf8) 65%, transparent);
+  background: color-mix(in oklab, var(--chip-color, #38bdf8) 14%, #090d18);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.conn-jump-btn:hover {
+  background: color-mix(in oklab, var(--chip-color, #38bdf8) 30%, #090d18);
+  transform: translateY(-1px);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dialog-action-btn {
+  appearance: none;
+  padding: 0.62rem 1.2rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--saga, #38bdf8);
+  background: color-mix(in oklab, var(--saga, #38bdf8) 22%, #080d18);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.dialog-action-btn:hover {
+  background: color-mix(in oklab, var(--saga, #38bdf8) 38%, #080d18);
+  box-shadow: 0 0 22px color-mix(in oklab, var(--saga, #38bdf8) 45%, transparent);
+}
+
+/* ==================== Responsive (Tablet y Móvil) ==================== */
+@media (max-width: 1080px) {
+  :root {
+    --trunk-width: 140px;
+  }
+
+  .timeline-stage {
+    padding-right: 4.5rem;
+  }
+}
+
+@media (max-width: 880px) {
+  .year-rail {
+    display: none;
+  }
+
+  .timeline-stage {
+    padding: 1.5rem 1rem 4rem;
+  }
+
+  .tree-root-node {
+    align-items: flex-start;
+    padding-left: 16px;
+  }
+
+  .root-ring {
+    width: 68px;
+    height: 68px;
+  }
+
+  .root-stem {
+    margin-left: 32px;
+  }
+
+  .tree-row {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+
+  .slot-center {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .slot-left,
+  .slot-right {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .tree-row.side-left .branch-unit,
+  .tree-row.side-right .branch-unit {
+    max-width: none;
+    justify-content: flex-start;
+    padding-left: 34px;
+    padding-right: 0;
+  }
+
+  .tree-row.side-left .movie-card,
+  .tree-row.side-right .movie-card {
+    flex-direction: row;
+  }
+
+  .tree-row.side-left .card-year-box,
+  .tree-row.side-right .card-year-box {
+    flex: 0 0 76px;
+    border-left: none;
+    border-right: 2px solid color-mix(in oklab, var(--saga) 75%, transparent);
+  }
+
+  .tree-row.side-left .emblem-node,
+  .tree-row.side-right .emblem-node {
+    left: -6px;
+    right: auto;
+    width: 36px;
+    height: 36px;
+  }
+
+  .emblem-node svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .search-input {
+    width: 165px;
+  }
+}
+
+/* Soporte para Windows Forced Colors / Alto Contraste */
+@media (forced-colors: active) {
+  .movie-card,
+  .emblem-node,
+  .filter-pill,
+  .legend-chip,
+  .milestone-pill,
+  .dialog-card {
+    border: 2px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .title-gradient {
+    color: CanvasText;
+    background: none;
+  }
+}
